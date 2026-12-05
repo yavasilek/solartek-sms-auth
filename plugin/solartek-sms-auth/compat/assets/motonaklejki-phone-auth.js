@@ -40,7 +40,15 @@
             login = document.createElement('button'); login.type = 'submit';
             login.className = 'button moto-phone-auth__submit moto-auth-login'; login.textContent = 'Войти'; login.disabled = true;
             const footer = document.createElement('div'); footer.className = 'moto-auth-login-actions';
-            footer.append(actions, login); form.append(footer);
+            if (remember && root.dataset.destination === 'account') {
+                const feedback = document.createElement('div'); feedback.className = 'moto-phone-auth__feedback';
+                footer.append(remember.labels[0], login);
+                feedback.append(status, actions);
+                form.append(footer, feedback);
+            } else {
+                footer.append(actions, login);
+                form.append(footer);
+            }
             field.hidden = false; code.disabled = true; code.placeholder = 'Код из SMS';
             resend.hidden = true;
             // The controller owns the request button; mirror its busy state on login.

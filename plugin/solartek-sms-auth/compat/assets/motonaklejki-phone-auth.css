@@ -78,6 +78,8 @@
 .moto-auth-compact .moto-auth-options .woocommerce-form-login__rememberme,.moto-auth-compact .moto-auth-options .moto-login-recovery{display:flex;align-items:center;min-height:32px;margin:0;font-size:14px;line-height:1.5;white-space:normal}
 .moto-auth-compact .moto-auth-login-actions>.woocommerce-form-login__submit,.moto-auth-compact .moto-auth-login-actions>.moto-auth-login{grid-column:2;width:100%;height:48px;min-height:48px;margin:0}
 .moto-auth-compact .moto-phone-auth__actions{align-items:center}
+.moto-phone-auth__feedback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+.moto-phone-auth__feedback:not(:has(>.moto-phone-auth__status:not(:empty),>.moto-phone-auth__actions:not([hidden]))){display:none}
 .moto-auth-compact .moto-auth-code-control{position:relative;min-width:0;height:48px}
 .moto-auth-compact .moto-auth-code-control input{height:48px;padding-right:138px}
 .moto-auth-compact .moto-auth-code-control .moto-auth-request-code{position:absolute;inset:4px 4px 4px auto;width:124px;min-height:40px;height:40px;margin:0;padding:4px 8px;border:0;border-radius:5px;background:#f1f3f5;color:#9c3300;font:inherit;font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;box-shadow:none}
