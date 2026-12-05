@@ -437,8 +437,8 @@ function moto_phone_render($context = '', $product_id = 0): void {
     $linking = get_current_user_id() > 0;
     $tryon = $context === 'tryon' && !$linking;
     $checkout = function_exists('is_checkout') && is_checkout();
-    $auto_verify = !$linking && !$tryon && !$checkout
-        && function_exists('is_account_page') && is_account_page()
+    $account = function_exists('is_account_page') && is_account_page();
+    $auto_verify = !$linking && !$tryon && !$checkout && $account
         && function_exists('get_template') && get_template() === 'solartek';
     $id = wp_unique_id('moto-phone-');
     $verified = $linking ? get_user_meta(get_current_user_id(), '_moto_verified_phone', true) : '';
@@ -469,7 +469,7 @@ function moto_phone_render($context = '', $product_id = 0): void {
                 <input id="<?php echo esc_attr($id); ?>code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Код из SMS" maxlength="6" pattern="[0-9]{4}([0-9]{2})?" aria-describedby="<?php echo esc_attr($id); ?>status">
             </div>
             <label class="moto-phone-auth__consent"><input name="consent" type="checkbox" required><span><?php echo ssa_consent_statement($context); ?></span></label>
-            <?php if ($checkout && !$linking): ?>
+            <?php if (!$linking && ($checkout || ($account && !$tryon))): ?>
             <label class="moto-phone-auth__remember" for="<?php echo esc_attr($id); ?>remember"><input id="<?php echo esc_attr($id); ?>remember" name="remember" type="checkbox" value="1"><span>Запомнить меня</span></label>
             <?php endif; ?>
             <button type="submit" class="button moto-phone-auth__submit" disabled>Пройти проверку</button>
