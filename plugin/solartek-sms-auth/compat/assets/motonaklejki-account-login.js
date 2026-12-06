@@ -34,8 +34,33 @@
         }
         const actions = document.createElement('div'); actions.className = 'moto-auth-login-actions';
         actions.append(options, submit); form.append(actions);
+        const checkout = form.closest('.woocommerce-checkout');
+        const consent = form.elements.sip_personal_consent;
+        if (!checkout && consent && inputs.length === 2) {
+            const [username, password] = inputs;
+            form.noValidate = false;
+            const syncSubmit = () => {
+                const hasUsername = username.value.trim().length > 0;
+                username.setCustomValidity(username.value && !hasUsername ? 'Введите email или логин.' : '');
+                submit.disabled = !(hasUsername && password.value.length > 0 && consent.checked);
+            };
+            for (const event of ['input', 'change', 'focusin']) form.addEventListener(event, syncSubmit);
+            form.addEventListener('animationstart', event => {
+                if (event.animationName === 'moto-account-autofill') syncSubmit();
+            });
+            form.addEventListener('reset', () => requestAnimationFrame(syncSubmit));
+            window.addEventListener('pageshow', syncSubmit);
+            form.addEventListener('submit', event => {
+                syncSubmit();
+                if (submit.disabled) {
+                    event.preventDefault();
+                    form.reportValidity();
+                }
+            });
+            syncSubmit();
+        }
         // Checkout uses in-field prompts while retaining the native accessible labels and controls.
-        if (form.closest('.woocommerce-checkout')) {
+        if (checkout) {
             inputs.forEach(input => {
                 const fieldLabel = input.labels?.[0];
                 if (!fieldLabel) return;

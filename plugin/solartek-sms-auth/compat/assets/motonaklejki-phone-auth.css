@@ -103,6 +103,9 @@
 .moto-phone-auth .moto-auth-code-control .moto-auth-request-code{background:#d14300;color:#fff}
 .moto-phone-auth .moto-auth-code-control .moto-auth-request-code:hover{background:#b83b00;color:#fff}
 .moto-phone-auth button:disabled{background:#e2e6ed;color:#515b66;opacity:1;cursor:not-allowed}
+.moto-password-auth button.woocommerce-form-login__submit:disabled{background:#e2e6ed;color:#515b66;opacity:1;cursor:not-allowed}
+.moto-password-auth :is([autocomplete="username"],[autocomplete="current-password"]):autofill{animation:moto-account-autofill 1ms}
+@keyframes moto-account-autofill{from,to{--moto-account-autofill:1}}
 .moto-phone-auth .moto-auth-code-control .moto-auth-request-code:disabled,
 .moto-phone-auth .moto-auth-code-control .moto-auth-request-code:disabled:hover{background:#e2e6ed;color:#515b66;opacity:1;cursor:not-allowed}
 
