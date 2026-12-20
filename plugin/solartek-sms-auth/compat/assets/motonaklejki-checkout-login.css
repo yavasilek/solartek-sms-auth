@@ -45,3 +45,37 @@
         min-height: 44px;
     }
 }
+
+.woocommerce-checkout .moto-checkout-access {
+    margin: 0 0 16px;
+    color: inherit;
+    clear: both;
+}
+.moto-checkout-access > summary {
+    display: flex; align-items: center; gap: 6px; min-height: 48px;
+    padding: 0 14px; cursor: pointer; font-size: 15px;
+    border: 1px solid #8886; border-radius: 8px; list-style: none;
+}
+.moto-checkout-access > summary::-webkit-details-marker { display: none; }
+.moto-checkout-access > summary strong { margin-left: auto; }
+.moto-checkout-access > summary::after {
+    content: ""; width: 7px; height: 7px; margin: 0 2px 4px 5px;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.moto-checkout-access[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.moto-checkout-access > summary:hover { border-color: #f88b11; }
+.moto-checkout-access > [role=tablist] {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 4px; background: #8882; border-radius: 9px; margin: 10px 0;
+}
+.woocommerce-checkout .moto-checkout-access button[role=tab] {
+    min-height: 44px; padding: 4px; margin: 0; font: inherit; font-size: 15px;
+    font-weight: 600; text-transform: none; letter-spacing: normal;
+    color: inherit; background: transparent; border: 0; border-radius: 6px; cursor: pointer;
+}
+.woocommerce-checkout .moto-checkout-access button[aria-selected=true] { background: #ff900d; color: #17120c; }
+.moto-checkout-access > [hidden] { display: none !important; }
+.moto-checkout-access :is(summary, [role=tab]):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.woocommerce-checkout .moto-checkout-access .moto-phone-auth__intro h2,
+.woocommerce-checkout .moto-checkout-access .moto-password-auth .moto-phone-auth__intro { display: none; }
+.woocommerce-checkout .moto-checkout-access .moto-password-auth { grid-template-columns: minmax(0, 1fr); }
